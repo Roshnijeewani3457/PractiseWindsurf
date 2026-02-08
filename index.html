@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-Do List Application</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-tasks"></i>
+                    <h1>My To-Do List</h1>
+                </div>
+                <div class="header-date" id="currentDate"></div>
+            </div>
+        </header>
+        
+        <main class="main-content">
+            <div class="task-input-container">
+                <div class="input-wrapper">
+                    <i class="fas fa-plus-circle input-icon"></i>
+                    <input type="text" id="taskInput" placeholder="What needs to be done today?" maxlength="100">
+                </div>
+                <button id="addTaskBtn" class="add-btn">
+                    <i class="fas fa-plus"></i>
+                    <span>Add Task</span>
+                </button>
+            </div>
+            
+            <div class="filter-tabs">
+                <button class="filter-btn active" data-filter="all">All Tasks</button>
+                <button class="filter-btn" data-filter="active">Active</button>
+                <button class="filter-btn" data-filter="completed">Completed</button>
+            </div>
+            
+            <div class="task-stats">
+                <div class="stat-item">
+                    <i class="fas fa-list-check"></i>
+                    <span id="totalTasks">Total: 0</span>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-circle-check"></i>
+                    <span id="completedTasks">Completed: 0</span>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-chart-pie"></i>
+                    <span id="progressText">Progress: 0%</span>
+                </div>
+            </div>
+            
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            
+            <ul id="taskList" class="task-list">
+                <!-- Tasks will be dynamically added here -->
+            </ul>
+            
+            <div class="empty-state" id="emptyState">
+                <i class="fas fa-clipboard-list"></i>
+                <h3>No tasks yet!</h3>
+                <p>Add your first task above to get started on your productive day</p>
+            </div>
+            
+            <div class="clear-completed" id="clearCompleted" style="display: none;">
+                <button class="clear-btn">
+                    <i class="fas fa-trash"></i>
+                    Clear Completed Tasks
+                </button>
+            </div>
+        </main>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
